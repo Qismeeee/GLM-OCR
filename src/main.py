@@ -27,8 +27,6 @@ async def lifespan(app: FastAPI):
     """
     # Startup
     logger.info(f"Starting {settings.APP_NAME} v{settings.VERSION}")
-    logger.info(f"Engine type: {settings.ENGINE_TYPE}")
-    
     engine = create_engine()
     engine.load_model()
     app.state.ocr_engine = engine

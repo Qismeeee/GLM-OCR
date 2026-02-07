@@ -200,16 +200,10 @@ class TestDeepDocVietOCREngineCleanup:
 
 
 class TestEngineFactory:
-    """Test engine factory creates correct engine types."""
+    """Test engine factory creates correct engine."""
 
     def test_create_deepdoc_vietocr_engine(self):
-        with patch.dict(os.environ, {"ENGINE_TYPE": "deepdoc-vietocr"}):
-            from src.core.engine_factory import create_engine
-            engine = create_engine("deepdoc-vietocr")
-            from src.core.deepdoc_vietocr_engine import DeepDocVietOCREngine
-            assert isinstance(engine, DeepDocVietOCREngine)
-
-    def test_unknown_engine_type_raises(self):
         from src.core.engine_factory import create_engine
-        with pytest.raises(ValueError, match="Unknown ENGINE_TYPE"):
-            create_engine("nonexistent-engine")
+        engine = create_engine()
+        from src.core.deepdoc_vietocr_engine import DeepDocVietOCREngine
+        assert isinstance(engine, DeepDocVietOCREngine)
