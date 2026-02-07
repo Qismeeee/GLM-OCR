@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Data directories (keep .gitkeep)
+data/uploads/*
+data/parsed/*
+!data/uploads/.gitkeep
+!data/parsed/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Engine model files (too large for git, ~500MB)
+engines/deepdoc_vietocr/onnx/*.onnx
+engines/deepdoc_vietocr/onnx/*.model
+engines/deepdoc_vietocr/vietocr/weight/*.pth
+engines/deepdoc_vietocr/vietocr/weight/*.onnx
+
+# Old artifacts
+bin/
+models/
+*.zip

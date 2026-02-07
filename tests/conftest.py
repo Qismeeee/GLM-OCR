@@ -1,0 +1,10 @@
+"""Pytest configuration."""
+
+import pytest
+from pathlib import Path
+
+
+@pytest.fixture(scope="session")
+def test_data_dir():
+    """Get test data directory."""
+    return Path(__file__).parent / "test_data"
